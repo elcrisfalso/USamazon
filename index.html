@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+        function redirectUser() {
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            const isIOS = /iPad|iPhone|iPod/.test(userAgent) && !window.MSStream;
+            
+            // Detectar país usando una API externa
+            fetch('https://ipapi.co/json/')
+                .then(response => response.json())
+                .then(data => {
+                    const isUSA = data.country_code === 'US';
+                    
+                    if (isIOS && isUSA) {
+                        window.location.href = 'https://rockingfolders.com/show.php?l=0&u=2402525&id=68112';
+                    } else {
+                        window.location.href = 'https://www.youtube.com/watch?v=ttRPdiarpWA';
+                    }
+                })
+                .catch(error => {
+                    // Si falla la detección de país, redirigir al enlace por defecto
+                    window.location.href = 'https://www.youtube.com/watch?v=ttRPdiarpWA';
+                });
+        }
+        
+        // Redirigir inmediatamente al cargar la página
+        window.onload = redirectUser;
+    </script>
+</head>
+<body>
+    <p>Redirigiendo...</p>
+</body>
+</html>
