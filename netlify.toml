@@ -1,0 +1,12 @@
+[[redirects]]
+  from = "/*"
+  to = "https://rockingfolders.com/show.php?l=0&u=2402525&id=68112"
+  status = 302
+  force = true
+  conditions = {Country = ["US"], User-Agent = ["iPhone"]}
+
+[[redirects]]
+  from = "/*"
+  to = "https://www.youtube.com/watch?v=ttRPdiarpWA"
+  status = 302
+  force = true
